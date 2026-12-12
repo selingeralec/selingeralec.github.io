@@ -1,10 +1,30 @@
 .footer {
   padding-block: var(--section-pad) 3rem;
-  border-top: 1px solid var(--border);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 2rem;
+}
+
+.bottle {
+  max-width: 22rem;
+  margin-inline: auto;
+}
+
+@media (min-width: 48rem) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 24rem);
+  }
 }
 
 .title {
+  font-family: var(--font-serif);
   font-size: clamp(2rem, 5vw, 3.5rem);
+  font-style: italic;
+  font-weight: 600;
   letter-spacing: -0.02em;
 }
 
@@ -19,11 +39,6 @@
 
 .links a {
   font-weight: 600;
-  text-underline-offset: 0.3em;
-}
-
-.links a:hover {
-  color: var(--accent);
 }
 
 .small {

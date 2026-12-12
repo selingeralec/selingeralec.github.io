@@ -1,33 +1,57 @@
+/* 5% of the page width on top and both sides: the paper is 90% wide with an even frame. */
 .hero {
-  min-height: 100svh;
+  --bleed: max(3rem, var(--frame));
+  padding: 5% 5% 0;
+}
+
+/* A flat sheet (no shadow) that clips the gradient to its rounded corners. */
+.paper {
+  position: relative;
+  isolation: isolate;
   display: flex;
   align-items: center;
-  padding-block: var(--section-pad);
+  /* Taller than what's left of the screen, so its bottom edge bleeds past the fold. */
+  min-height: calc(100svh - var(--frame) + var(--bleed));
+  padding-block: calc(var(--nav-space) - var(--frame) + 2rem) calc(var(--bleed) + 3rem);
+  overflow: hidden;
+  border-radius: var(--radius-paper);
+  background: var(--ink);
 }
 
-.eyebrow {
-  color: var(--text-muted);
-  font-size: 0.9rem;
-  letter-spacing: 0.02em;
+/* A light veil of the page colour over the gradient, under the text. */
+.paper::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--bg);
+  opacity: 0.15;
+  pointer-events: none;
 }
 
-.headline {
-  margin-top: 1rem;
-  max-width: 16ch;
-  font-size: clamp(2.5rem, 7vw, 5.5rem);
-  line-height: 1.05;
-  letter-spacing: -0.03em;
+.content {
+  text-align: center;
 }
 
-.intro {
-  margin-top: 1.5rem;
-  max-width: 55ch;
-  color: var(--text-muted);
-  font-size: 1.125rem;
+.title {
+  font-size: clamp(3rem, 9vw, 7rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  text-shadow: 0 2px 32px rgb(0 0 0 / 0.35);
+}
+
+.subtitle {
+  max-width: 34ch;
+  margin: 1.5rem auto 0;
+  color: var(--text);
+  font-size: clamp(1.15rem, 2vw, 1.4rem);
+  line-height: 1.5;
+  opacity: 0.85;
 }
 
 .actions {
   display: flex;
+  justify-content: center;
   flex-wrap: wrap;
   gap: 0.75rem;
   margin-top: 2.5rem;
@@ -36,22 +60,45 @@
 .primary,
 .secondary {
   padding: 0.75rem 1.25rem;
+  border: 1px solid transparent;
   border-radius: 0.5rem;
   font-weight: 600;
   text-decoration: none;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
 }
 
 .primary {
-  background: var(--accent);
-  color: #0b0c0f;
+  background: var(--gradient-fill) border-box;
+  color: #fff;
 }
 
+.primary:hover {
+  color: #fff;
+  transform: translateY(-1px);
+  box-shadow:
+    0 8px 28px -8px color-mix(in srgb, var(--violet) 70%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--teal) 50%, transparent);
+}
+
+/* Gradient hairline border: the padding box is painted solid, the border box with the gradient. */
 .secondary {
-  border: 1px solid var(--border);
+  background:
+    linear-gradient(var(--glass-bg-strong), var(--glass-bg-strong)) padding-box,
+    var(--gradient-text) border-box;
+  color: var(--text);
 }
 
-.primary:focus-visible,
-.secondary:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
+.secondary:hover {
+  color: var(--text);
+  transform: translateY(-1px);
+  background:
+    linear-gradient(
+        color-mix(in srgb, var(--violet) 22%, var(--glass-bg-strong)),
+        color-mix(in srgb, var(--violet) 22%, var(--glass-bg-strong))
+      )
+      padding-box,
+    var(--gradient-text) border-box;
 }

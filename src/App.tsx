@@ -1,19 +1,22 @@
 import { Footer } from './components/Footer'
+import { Nav } from './layout/Nav'
+import { About } from './sections/About/About'
 import { CaseStudy } from './sections/CaseStudy/CaseStudy'
+import { Experience } from './sections/Experience/Experience'
 import { Hero } from './sections/Hero/Hero'
-import { StyleOne } from './sections/StyleOne/StyleOne'
-import { StyleThree } from './sections/StyleThree/StyleThree'
-import { StyleTwo } from './sections/StyleTwo/StyleTwo'
+import { SkillsMarquee } from './sections/SkillsMarquee/SkillsMarquee'
 
-export default function App() {
+/** The whole site: one page, with the nav jumping between its sections. */
+export function App() {
   return (
     <>
-      <Hero />
+      <Nav />
       <main>
-        <StyleOne />
-        <StyleTwo />
-        <StyleThree />
+        <Hero />
+        <SkillsMarquee />
+        <Experience />
         <CaseStudy />
+        <About />
       </main>
       <Footer />
     </>

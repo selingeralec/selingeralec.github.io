@@ -4,9 +4,49 @@
   --border: #2a2d35;
   --text: #e8e9ec;
   --text-muted: #9a9ea8;
-  --accent: #7aa2ff;
+
+  /* Brand palette, shared with the WebGL gradient (src/theme/palette.ts). */
+  --ink: #05060d;
+  --indigo: #22318f;
+  --violet: #6a47ee;
+  --teal: #1fae9a;
+
+  /* Lighter tints of violet and teal that pass contrast as text on --bg. */
+  --violet-soft: #a48ff7;
+  --teal-soft: #4fd1bb;
+
+  --accent: var(--violet-soft);
+  --accent-2: var(--teal-soft);
+
+  /* Fills that carry white text. */
+  --gradient-fill: linear-gradient(110deg, var(--indigo), var(--violet));
+  /* Text and thin strokes on the dark background. */
+  --gradient-text: linear-gradient(100deg, var(--violet-soft), var(--teal-soft));
+
+  /*
+   * Glass: the material everything sits in, over the flowing background.
+   * Solid-ish rather than backdrop-blurred: re-blurring a live WebGL canvas
+   * behind many elements every frame is expensive.
+   */
+  --glass-bg: rgb(10 11 16 / 0.72);
+  --glass-bg-strong: rgb(10 11 16 / 0.86);
+  --glass-border: rgb(255 255 255 / 0.12);
+  --glass-inset: inset 0 1px 0 rgb(255 255 255 / 0.06);
+  /* Hover glow. Components set --glow to their own colour (a brand, an accent). */
+  --glow: var(--violet);
+  --glow-shadow: 0 0 24px color-mix(in srgb, var(--glow) 30%, transparent);
+
+  --radius-pill: 999px;
+  --radius-card: 1rem;
+  --radius-paper: clamp(1.25rem, 3vw, 2.5rem);
+
+  /* Gap around the hero paper: 5% each side leaves it 90% of the screen wide. */
+  --frame: 5vw;
+  /* Room the floating nav takes at the top of the page. */
+  --nav-space: calc(var(--frame) + 4.5rem);
 
   --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
   --max-width: 72rem;
   --section-pad: clamp(4rem, 10vw, 8rem);
 
@@ -31,9 +71,19 @@ body {
 h1,
 h2,
 h3,
+h4,
+h5,
 p {
   margin: 0;
 }
+
+/* In-page navigation glides to sections. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 
 img {
   display: block;
@@ -42,6 +92,52 @@ img {
 
 a {
   color: inherit;
+  text-decoration-color: color-mix(in srgb, var(--accent-2) 70%, transparent);
+  text-underline-offset: 0.3em;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--violet) 55%, transparent);
+  color: #fff;
+}
+
+/* A glass surface. Add .glass-hover for the lift-and-glow response. */
+.glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-inset);
+}
+
+.glass-hover {
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.glass-hover:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--glow) 60%, transparent);
+  box-shadow: var(--glass-inset), var(--glow-shadow);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .container {

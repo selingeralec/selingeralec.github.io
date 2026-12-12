@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Full-quality timelapse frames (source for scripts/build-frames.mjs; never deployed)
+timelapse-masters

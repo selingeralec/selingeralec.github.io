@@ -1,0 +1,132 @@
+/*
+ * The track is tall; the stage inside sticks to the viewport while the track
+ * scrolls past, and scroll progress through the track scrubs the frames.
+ * --scrub is the scroll distance the whole timelapse takes: 1.75svh a frame
+ * (about 15px on a laptop), so the playback speed doesn't change when frames
+ * are added. --aspect, --frames and --progress (0 to 1, from scroll) come from JS.
+ *
+ * Narrow screens: the aside scrolls normally above, then the image pins.
+ * Wide screens: aside left, image right, both pinned together.
+ */
+.layout {
+  --nav-clear: 5.5rem; /* the sticky nav bar's height, plus breathing room */
+
+  display: grid;
+}
+
+.track {
+  --scrub: calc(var(--frames) * 1.75svh);
+  --progress: 0;
+
+  height: calc(100svh + var(--scrub));
+  /* Narrow screens: tuck the nav clearance under the aside, so the image sits
+     just below it until it pins. */
+  margin-top: calc(2rem - var(--nav-clear));
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  display: grid;
+  place-items: start center; /* right under the aside on narrow screens */
+  height: 100svh;
+  margin: 0;
+  padding: var(--nav-clear) 0 1.5rem;
+}
+
+/* Sized from the viewport height so the whole frame always fits on screen. */
+.media {
+  width: min(100%, calc((100svh - var(--nav-clear) - 4rem) * var(--aspect)));
+}
+
+.canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--aspect);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-card);
+  background: var(--ink);
+  box-shadow:
+    var(--glass-inset),
+    0 30px 80px -30px color-mix(in srgb, var(--indigo) 60%, transparent);
+}
+
+.rail {
+  position: relative;
+  height: 2px;
+  margin: 0.9rem 0.5rem 0;
+  border-radius: 2px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.rail::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--gradient-fill);
+  transform: scaleX(var(--progress));
+  transform-origin: left;
+}
+
+.credit {
+  margin-top: 0.6rem;
+  padding-inline: 0.5rem;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-align: right;
+}
+
+@media (min-width: 52rem) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: clamp(2rem, 6vw, 5rem);
+  }
+
+  /* Pinned alongside the image for the whole scrub. */
+  .aside {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100svh;
+    margin: 0;
+    padding: var(--nav-clear) 0 1.5rem;
+  }
+
+  .track {
+    margin-top: 0;
+  }
+
+  .stage {
+    place-items: center;
+  }
+
+  .media {
+    width: min(45vw, calc((100svh - var(--nav-clear) - 4rem) * var(--aspect)));
+  }
+}
+
+/* Reduced motion: one still frame, nothing pins. */
+@media (prefers-reduced-motion: reduce) {
+  .track,
+  .stage,
+  .aside {
+    position: static;
+    height: auto;
+    margin-top: 0;
+    padding: 0;
+  }
+
+  .aside {
+    margin-bottom: 2rem;
+  }
+
+  .rail {
+    display: none;
+  }
+}

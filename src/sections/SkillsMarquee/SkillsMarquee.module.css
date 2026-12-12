@@ -1,0 +1,80 @@
+.section {
+  display: grid;
+  gap: 0.25rem;
+  padding-block: clamp(2rem, 6vw, 4rem);
+}
+
+.row {
+  --gap: 0.75rem;
+  display: flex;
+  gap: var(--gap);
+  overflow: hidden;
+  /* Chips fade in and out at the edges instead of being cut off. */
+  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+}
+
+/* Both copies of the list ride one belt; SkillsMarquee moves it with a transform. */
+.belt {
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--gap);
+  will-change: transform;
+}
+
+.track {
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--gap);
+  margin: 0;
+  /* Room for the hover lift and glow, which overflow: hidden would clip. */
+  padding: 0.75rem 0;
+  list-style: none;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.65rem 1.1rem;
+  border-radius: var(--radius-pill);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.chip svg {
+  flex-shrink: 0;
+}
+
+.skill {
+  color: var(--text-muted);
+}
+
+.skill::before {
+  content: '';
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: var(--glow);
+}
+
+/* Without motion: one static, centred, wrapping cloud per row. */
+@media (prefers-reduced-motion: reduce) {
+  .row {
+    justify-content: center;
+    mask-image: none;
+  }
+
+  .belt {
+    display: contents;
+  }
+
+  .track {
+    flex-wrap: wrap;
+    flex-shrink: 1;
+    justify-content: center;
+  }
+
+  .track[aria-hidden='true'] {
+    display: none;
+  }
+}

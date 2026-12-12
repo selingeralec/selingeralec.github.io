@@ -1,0 +1,65 @@
+.section {
+  padding-block: var(--section-pad);
+}
+
+.title {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.intro {
+  max-width: 46ch;
+  margin-top: 1rem;
+  color: var(--text-muted);
+  font-size: 1.05rem;
+}
+
+/* Icon column, value column. */
+.facts {
+  display: grid;
+  gap: 0.9rem;
+  margin: clamp(1.5rem, 4vw, 2.25rem) 0 0;
+}
+
+.fact {
+  display: grid;
+  grid-template-columns: 1.25rem 1fr;
+  align-items: center;
+  column-gap: 0.9rem;
+}
+
+.icon {
+  display: flex;
+  color: var(--accent-2);
+}
+
+.fact dd {
+  margin: 0;
+}
+
+.fact a {
+  text-decoration: none;
+}
+
+.languages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A speech bubble: rounded, with the bottom-left corner pulled in as its tail. */
+.bubble {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.25rem 0.8rem 0.25rem 0.35rem;
+  border: 1px solid var(--glass-border);
+  border-radius: 1rem 1rem 1rem 0.2rem;
+  background: var(--glass-bg);
+  box-shadow: var(--glass-inset);
+  font-size: 0.9rem;
+}

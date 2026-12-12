@@ -1,18 +1,8 @@
 .section {
   padding-block: var(--section-pad);
-  border-top: 1px solid var(--border);
-}
-
-.eyebrow {
-  color: var(--accent);
-  font-size: 0.85rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
 }
 
 .title {
-  margin-top: 0.75rem;
   max-width: 22ch;
   font-size: clamp(1.8rem, 4vw, 3rem);
   line-height: 1.15;
@@ -31,7 +21,7 @@
   color: var(--text-muted);
 }
 
-.intro h3 {
+.intro h4 {
   margin-bottom: 0.5rem;
   color: var(--text);
   font-size: 1rem;
@@ -70,8 +60,9 @@
   font-size: 0.95rem;
 }
 
-.card h4 {
+.card h5 {
   margin: 0.4rem 0 0;
+  font-size: 1rem;
 }
 
 .shot,
@@ -93,13 +84,20 @@
 .highlight {
   margin-top: 4rem;
   padding: 2rem;
-  border: 1px solid var(--accent);
+  border: 1px solid transparent;
   border-radius: 0.75rem;
-  background: color-mix(in srgb, var(--accent) 6%, transparent);
+  background:
+    linear-gradient(
+        color-mix(in srgb, var(--violet) 7%, var(--bg)),
+        color-mix(in srgb, var(--violet) 7%, var(--bg))
+      )
+      padding-box,
+    var(--gradient-text) border-box;
 }
 
-.highlight h3 {
+.highlight > h4 {
   margin-bottom: 1.25rem;
+  font-size: 1.17rem;
 }
 
 .highlightBody {
@@ -108,9 +106,9 @@
   margin-bottom: 1.25rem;
 }
 
-.highlightBody h4 {
+.highlightBody h5 {
   margin: 0 0 0.25rem;
-  color: var(--accent);
+  color: var(--accent-2);
   font-size: 0.85rem;
   text-transform: uppercase;
   letter-spacing: 0.04em;

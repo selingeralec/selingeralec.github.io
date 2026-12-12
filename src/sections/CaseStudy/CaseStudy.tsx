@@ -1,3 +1,4 @@
+import { SectionHeader } from '../../components/SectionHeader'
 import { TagList } from '../../components/Tag'
 import { caseStudy, type Feature } from '../../content'
 import styles from './CaseStudy.module.css'
@@ -24,7 +25,7 @@ function FeatureCard({ feature }: { feature: Feature }) {
   return (
     <article className={styles.card}>
       <Screenshot src={feature.image} alt={feature.title} />
-      <h4>{feature.title}</h4>
+      <h5>{feature.title}</h5>
       <p>{feature.description}</p>
       <TagList tags={feature.tags} />
     </article>
@@ -34,26 +35,25 @@ function FeatureCard({ feature }: { feature: Feature }) {
 export function CaseStudy() {
   const { highlight } = caseStudy
   return (
-    <section id="work" className={styles.section} aria-labelledby="work-title">
+    <section id="case-study" className={styles.section} aria-labelledby="case-study-title">
       <div className="container">
-        <p className={styles.eyebrow}>
-          Case study · {caseStudy.product} at {caseStudy.company} · {caseStudy.period}
+        <SectionHeader id="case-study-title" title="*Case study*." />
+
+        <h3 className={styles.title}>{caseStudy.title}</h3>
+        <p className={styles.meta}>
+          {caseStudy.product} at {caseStudy.company} · {caseStudy.role} · {caseStudy.period}
         </p>
-        <h2 id="work-title" className={styles.title}>
-          {caseStudy.title}
-        </h2>
-        <p className={styles.meta}>{caseStudy.role}</p>
         <TagList tags={caseStudy.stack} />
 
         <div className={styles.intro}>
           <p>{caseStudy.summary}</p>
           <div>
-            <h3>The problem</h3>
+            <h4>The problem</h4>
             <p>{caseStudy.problem}</p>
           </div>
         </div>
 
-        <h3 className={styles.subhead}>What I built</h3>
+        <h4 className={styles.subhead}>What I built</h4>
         <div className={styles.grid}>
           {caseStudy.features.map((feature) => (
             <FeatureCard key={feature.title} feature={feature} />
@@ -61,14 +61,14 @@ export function CaseStudy() {
         </div>
 
         <aside className={styles.highlight}>
-          <h3>{highlight.title}</h3>
+          <h4>{highlight.title}</h4>
           <div className={styles.highlightBody}>
             <div>
-              <h4>Problem</h4>
+              <h5>Problem</h5>
               <p>{highlight.problem}</p>
             </div>
             <div>
-              <h4>Fix</h4>
+              <h5>Fix</h5>
               <p>{highlight.solution}</p>
             </div>
           </div>

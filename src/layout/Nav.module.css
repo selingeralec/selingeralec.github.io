@@ -1,0 +1,96 @@
+/*
+ * The bar takes no space, so the page starts under it. At the top of the page
+ * the pills sit just inside the hero paper (one --frame down); once that much has
+ * been scrolled, the negative sticky offset holds them 1rem from the top.
+ */
+.bar {
+  position: sticky;
+  top: calc(-1 * var(--frame));
+  z-index: 10;
+  height: 0;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: calc(var(--frame) + 1rem);
+  padding-inline: max(1.5rem, calc(var(--frame) + 1rem));
+}
+
+.name {
+  padding: 0.55rem 1.1rem;
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.links {
+  display: flex;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0.3rem;
+  list-style: none;
+  border-radius: var(--radius-pill);
+}
+
+.links a {
+  display: block;
+  white-space: nowrap;
+  padding: 0.4rem 0.9rem;
+  border-radius: var(--radius-pill);
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.links a:hover {
+  color: var(--text);
+}
+
+.links a[aria-current] {
+  color: #fff;
+  background: var(--gradient-fill);
+}
+
+.name {
+  white-space: nowrap;
+}
+
+.initials {
+  display: none;
+}
+
+/* Narrow phones: tighter pills so both fit inside the hero paper on one line. */
+@media (max-width: 36rem) {
+  .nav {
+    gap: 0.4rem;
+    padding-inline: calc(var(--frame) + 0.35rem);
+  }
+
+  .name {
+    padding: 0.45rem 0.7rem;
+    font-size: 0.85rem;
+  }
+
+  .full {
+    display: none;
+  }
+
+  .initials {
+    display: inline;
+  }
+
+  .links {
+    gap: 0;
+    padding: 0.25rem;
+  }
+
+  .links a {
+    padding: 0.35rem 0.5rem;
+    font-size: 0.8rem;
+  }
+}
